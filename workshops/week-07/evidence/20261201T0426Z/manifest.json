@@ -1,0 +1,137 @@
+[
+  {
+    "file": "siem-sfpcm-high.json",
+    "source": "https://siem.plant.sanctumsec.com/api/v1/stream?limit=500&system=SFPCM&severity=high",
+    "started_utc": "2026-12-01T04:25:44.021919+00:00",
+    "finished_utc": "2026-12-01T04:25:44.377837+00:00",
+    "bytes": 8600,
+    "sha256": "95323809d9d4fbc604474804e3029896ad71f7ffcd0af71415af7ef296de59b4"
+  },
+  {
+    "file": "siem-dcs-high.json",
+    "source": "https://siem.plant.sanctumsec.com/api/v1/stream?limit=500&system=DCS&severity=high",
+    "started_utc": "2026-12-01T04:25:44.378276+00:00",
+    "finished_utc": "2026-12-01T04:25:44.768715+00:00",
+    "bytes": 165193,
+    "sha256": "31fb3fa6e9be0c1f25a93c5f032640e6a4ce6381ad43f9e77fce63e10dd49ed8"
+  },
+  {
+    "file": "siem-rms-high.json",
+    "source": "https://siem.plant.sanctumsec.com/api/v1/stream?limit=500&system=RMS&severity=high",
+    "started_utc": "2026-12-01T04:25:44.769429+00:00",
+    "finished_utc": "2026-12-01T04:25:45.002869+00:00",
+    "bytes": 2446,
+    "sha256": "7d83c915c5fe6ca8f1cdb3e6ca898fc3afb25e6a1933d20174bc33d24f55cc35"
+  },
+  {
+    "file": "siem-psi-critical.json",
+    "source": "https://siem.plant.sanctumsec.com/api/v1/stream?limit=500&system=PSI&severity=critical",
+    "started_utc": "2026-12-01T04:25:45.003228+00:00",
+    "finished_utc": "2026-12-01T04:25:45.345858+00:00",
+    "bytes": 9113,
+    "sha256": "e301ae9a8bac81f1d1be33712b7deea42c633f204133676919a6bc8d5da77533"
+  },
+  {
+    "file": "plant-status.json",
+    "source": "https://plant.sanctumsec.com/api/v1/status",
+    "started_utc": "2026-12-01T04:25:45.346436+00:00",
+    "finished_utc": "2026-12-01T04:25:52.477892+00:00",
+    "bytes": 2825,
+    "sha256": "186922bcc6f248695934ff5698857861af0633c74124e008bdbb08188d9f1f6b"
+  },
+  {
+    "file": "runbook.txt",
+    "source": "ssh sfpcm@plant.sanctumsec.com cat RUNBOOK.md",
+    "started_utc": "2026-12-01T04:25:52.478529+00:00",
+    "finished_utc": "2026-12-01T04:25:53.131838+00:00",
+    "bytes": 26167,
+    "sha256": "31003236396953dde8257f58dbffdbb268c87436d0bc4d44d1236dff1f98359d"
+  },
+  {
+    "file": "controller-source.py.txt",
+    "source": "ssh sfpcm@plant.sanctumsec.com cat lab/sfpcm_server.py",
+    "started_utc": "2026-12-01T04:25:53.132414+00:00",
+    "finished_utc": "2026-12-01T04:25:53.718498+00:00",
+    "bytes": 10062,
+    "sha256": "59568abd60c543abe939037a59c20a8281e1f95445eabc0db64fdf469c390da3"
+  },
+  {
+    "file": "hmi-source.py.txt",
+    "source": "ssh sfpcm@plant.sanctumsec.com cat lab/hmi/app.py",
+    "started_utc": "2026-12-01T04:25:53.719215+00:00",
+    "finished_utc": "2026-12-01T04:25:54.307145+00:00",
+    "bytes": 3168,
+    "sha256": "bf45dcbbe7d9af6716423f929fdb4447d9f52f93fd1d39753d69e213b0ab367f"
+  },
+  {
+    "file": "journal.jsonl.gz",
+    "source": "ssh sfpcm@plant.sanctumsec.com journalctl --user --utc -u plant-sfpcm -u plant-sfpcm-hmi -u plant-sfpcm-w4-gateway -o json --no-pager",
+    "started_utc": "2026-12-01T04:25:54.307688+00:00",
+    "finished_utc": "2026-12-01T04:25:56.541533+00:00",
+    "bytes": 1442319,
+    "sha256": "cee5968c7834d6339e4c7161cd484287ba548cbed0467d9c6dc7cba0f59add17",
+    "uncompressed_sha256": "0deee0225258efc23e2722e2b297a66a9cb8e207dc397e32b5d01bc748407fec",
+    "uncompressed_bytes": 20180067,
+    "lossless_gzip_utc": "2026-12-01T04:28:05.408951+00:00"
+  },
+  {
+    "file": "services-state.txt",
+    "source": "ssh sfpcm@plant.sanctumsec.com date -u --iso-8601=seconds; systemctl --user show plant-sfpcm plant-sfpcm-hmi plant-sfpcm-w4-gateway --property=Id,ActiveState,SubState,NRestarts,ActiveEnterTimestamp; cat lab/w4-state/controller-status.json; cat lab/w4-state/parameter.json; sha256sum RUNBOOK.md lab/sfpcm_server.py lab/hmi/app.py; timedatectl show --property=Timezone,NTPSynchronized",
+    "started_utc": "2026-12-01T04:25:56.570623+00:00",
+    "finished_utc": "2026-12-01T04:25:57.830891+00:00",
+    "bytes": 827,
+    "sha256": "175968cdf83fad5786decf8c80b9d2017ae9dfcd7279f465535fd6d15dea581a"
+  },
+  {
+    "file": "10cfr-50.72.html",
+    "source": "https://www.ecfr.gov/current/title-10/section-50.72",
+    "started_utc": "2026-12-01T04:25:57.831665+00:00",
+    "finished_utc": "2026-12-01T04:25:58.370391+00:00",
+    "bytes": 10596,
+    "sha256": "863778aaba29bb90d3deb8e8c0a1513a2b9f9b2c566622dc94cecb8d3486f116"
+  },
+  {
+    "file": "10cfr-73.77.html",
+    "source": "https://www.ecfr.gov/current/title-10/section-73.77",
+    "started_utc": "2026-12-01T04:25:58.371069+00:00",
+    "finished_utc": "2026-12-01T04:25:58.940594+00:00",
+    "bytes": 10596,
+    "sha256": "863778aaba29bb90d3deb8e8c0a1513a2b9f9b2c566622dc94cecb8d3486f116"
+  },
+  {
+    "file": "10cfr-73.1200.html",
+    "source": "https://www.ecfr.gov/current/title-10/section-73.1200",
+    "started_utc": "2026-12-01T04:25:58.941285+00:00",
+    "finished_utc": "2026-12-01T04:25:59.530487+00:00",
+    "bytes": 10596,
+    "sha256": "863778aaba29bb90d3deb8e8c0a1513a2b9f9b2c566622dc94cecb8d3486f116"
+  },
+  {
+    "file": "diagnostic.txt",
+    "source": "One own-system FC3/FC1 pair over SSH; cd lab && .venv/bin/python -B - <<'PY'\nfrom datetime import datetime, timezone\nfrom pymodbus.client import ModbusTcpClient\nprint('collection_utc', datetime.now(timezone.utc).isoformat())\nc = ModbusTcpClient('127.0.0.1', port=5021, timeout=3)\ntry:\n    assert c.connect(), 'No SFPCM connection'\n    r = c.read_holding_registers(0, count=6, device_id=1)\n    b = c.read_coils(0, count=3, device_id=1)\n    assert not r.isError() and not b.isError(), 'Read error'\n    print('raw_registers', r.registers)\n    print('coils_pump1_pump2_makeup', b.bits[:3])\nfinally:\n    c.close()\nPY",
+    "collected_utc": "2026-12-01T04:29:08.436103+00:00",
+    "bytes": 140,
+    "sha256": "1cbcf03a5271d24c8a57e902edf70328d340fa9eef361b3d9486ecba62f9cd4c"
+  },
+  {
+    "file": "nureg1431-3.7.15.txt",
+    "source": "pdftotext -layout of live NRC PDF",
+    "collected_utc": "2026-12-01T04:29:08.460451+00:00",
+    "bytes": 2057,
+    "sha256": "4a3fb85c2ed0eb4ac87d4784f6a3203c4d17554779ac764f14144b409ce346c1"
+  },
+  {
+    "file": "detection-results.json",
+    "source": "Offline detect_sfpcm.py over preserved snapshot/journal",
+    "collected_utc": "2026-12-01T04:29:08.895913+00:00",
+    "bytes": 4993,
+    "sha256": "838b30699c1b4187fe48c366aff7c220b94d9ba1d3c4b44f05fbe5d1f69976fb"
+  },
+  {
+    "file": "detection-tests.txt",
+    "source": "python -m unittest discover -s workshops/week-07 -p test_detection.py -v",
+    "collected_utc": "2026-12-01T04:29:09.404549+00:00",
+    "bytes": 661,
+    "sha256": "041546b0b96a69e092e16b6f12d3eb9032fd16a2764d9215371bc36f1ecd82fe"
+  }
+]

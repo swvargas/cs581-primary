@@ -1,0 +1,10 @@
+test_flat_and_nested_schemas_match (test_detection.DetectionTests.test_flat_and_nested_schemas_match) ... ok
+test_historical_scenario_not_exonerated (test_detection.DetectionTests.test_historical_scenario_not_exonerated) ... ok
+test_incident_and_baseline (test_detection.DetectionTests.test_incident_and_baseline) ... ok
+test_no_artificial_alert_for_matched_normal_temperature (test_detection.DetectionTests.test_no_artificial_alert_for_matched_normal_temperature) ... ok
+test_other_system_ignored (test_detection.DetectionTests.test_other_system_ignored) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.388s
+
+OK
