@@ -1,38 +1,52 @@
-# Prior-Ownership Statement
+# Prior-Ownership Statement / Preliminary Post-Incident Review
 
-<!--
-A post incident review (book Section 5.5) that includes your own record. For any system you
-used to own that the evidence touches. You do not investigate your own tenure: you disclose
-what you know and hand the thread to the current owner or a third owner.
+Santiago Vargas | November 30, 2026 MST
 
-The Strategy 5 summary says process exists for "the removal of analytic bias" and warns
-against "actions without underlying conclusive evidence". Hold both. Do not clear yourself
-and do not convict yourself beyond what the evidence supports.
--->
 
 ## Systems I owned that the evidence touches
 
-| System | My tenure (dates) | What the evidence shows | Current owner |
+| System | My recorded tenure | W7 evidence and limits | Current owner / referral status |
 |---|---|---|---|
+| PSI | W6, November 3 to W7 rotation; November 25 handoff file prepared by me. Exact access transition needs rotation/access records | Preserved PSI-critical 175243: door release without recent badge; 175244: camera person indication; 175245: occupancy zero, claimed Nov 14. 175253: pool-area release on mismatch Nov 17 06:04:31, before SFPCM pump-stop claim. SIEM receipt is Nov 25, **not evidence these were visible during my tenure**. Does not prove passage or identity | Name not in supplied W7 announcement/handoff. Tiffany/instructor to identify current PSI owner and obtain independent acceptance; **draft referral only, no accepted investigator** |
+| RMS | W2 profile and W3/W4 lab ownership, September/October; precise key/ownership dates not established here | RMS 175256: corridor channel zero for 40 min Nov 17; DCS 175257 reports raw3 two seconds later. RMS 175263: unusual evidence-path read Nov 19. These claimed times are after my recorded ownership; not proof my changes caused them. SFPCM R records my W4 partner access and reciprocal gateway tests | Current W7 RMS owner unconfirmed. Refer through lead/instructor; **not assigned/acknowledged** |
+| EDGC | W5, October rotation through November 3 handoff | Preserved DCS 175267 claims reading `edg_test_start=0` Nov 19 23:01:36. This touches an EDG-named interface, but does not identify source device, equipment fault, writer or a link to my tenure. No EDGC W7 journal was accessed | Current W7 EDGC owner unconfirmed. Include contextual referral, not an EDGC fault finding |
 
-## What I did and did not do as owner
+I did **not** previously own SFPCM in the supplied record. I did interact with it as RMS partner during W4, which is disclosed rather than hidden behind a system-ownership label. Current SFPCM evidence is mine to preserve and provide; another owner should evaluate any claim about my RMS-era conduct.
 
-<!-- Facts, with dates and sources: your own files, the runbook change log, the Handover
-thread. Include what you knew and when. -->
+## What the existing record says I did and did not do
 
-## Who is investigating this thread
+- **RMS / W4 authorized exercise:** [`../week-04/adversary-test.md`](../week-04/adversary-test.md) records my own RMS tests and recovery, including an authorized insider-threshold test and artifact-substitution exercise. The received SFPCM R “What W4 attacks revealed” states my October 12 partner request could read the SFPCM parameter gateway but a write44 was denied. It also records reciprocal access initially changed RMS 250→300→250; a revised TLS/read-only gateway subsequently denied the write. These were authorized exercise actions; restoration/read-only improvement is evidence for the tested path, **not proof every bypass or credential was removed**.
+- **Retained SFPCM historical access:** R says `santiago-rms` partner_read expired October 13 `04:27:13Z`, and the SFPCM gateway is inactive since October 14. R also describes an expired maintenance token and historic keys. I did not reopen the gateway, renew tokens, use another owner's credentials, or test a historical RMS backend during this session. A historical expired token record is not proof of effective global revocation.
+- **EDGC / W5:** [`../week-05/three-framework-analysis.json`](../week-05/three-framework-analysis.json) records read-only baseline checks, zero-fuel/running simulator limitations, preservation and announced removal of the outgoing key after new-key access verification, plus runbook update on October 29. It records user-confirmed Canvas notices then, not independently verified notices now. It does not establish independent physical diesel operability or recovery from the W5 scenario. It also flags residual PSI partner-key lifecycle uncertainty after agent-forwarded testing, which I carry forward for the current PSI/EDGC owners rather than resolving myself.
+- **PSI / W6:** [`../week-06/startup-gap-log.md`](../week-06/startup-gap-log.md), [`monitoring-strategy.md`](../week-06/monitoring-strategy.md), and my existing [`readiness-handoff.md`](readiness-handoff.md) distinguish active services/read-only observations from authenticated dashboard access, independent physical protection or incident recovery. The handoff lists brief tamper assertions 161171/161173 and proposed M8. I did **not** establish those assertions' cause or physical consequence. M8 and independent paging/collection were **proposals**, not a deployed tested control. Earlier cached-credential/bypass scenario recovery remained unresolved.
+- **W7 / this session:** only current SFPCM account-local reads, public SIEM/status GETs, one own-controller FC3/FC1 read pair and local offline analysis were performed. No host restart, coil/register write, threshold change, credential change, deletion, neighboring-account login or live attack occurred. No W7 Canvas coordination or regulator notification is claimed. The required early snapshot was not made in this session; no earlier personal copy is supplied.
 
-<!-- Who took it, when you handed it over, and what you gave them. -->
+These are document-supported statements, not a comprehensive recollection of every act. Before submission I should add any out-of-band testing, credential possession, earlier observations/posts or approvals absent from this record. Absence of a local log is not an alibi.
 
-## Findings
+## Who investigates, and what I hand over
 
-<!-- One row per finding, in the book's format. "Linked incidents" must say whether the same
-gap appeared in the W5 incident or the midterm. -->
+**No independent investigator has accepted this thread yet.** Ask Tiffany/instructor to assign the current PSI/RMS/EDGC owners or a disinterested third owner, recording names, acceptance time and scope. Provide the preserved public slices, source references above, prior handoff, hashes, relevant W4/W5 evidence references and this disclosure. Do not transmit secret credentials in the discussion. I remain available as SFPCM evidence custodian and factual witness; I will not log back into former accounts or decide whether my earlier changes caused W7 events.
 
-| ID | Title | Finding or gap | Desired resolution | Date filed, by whom | Status | Linked incidents |
-|---|---|---|---|---|---|---|
+[`discussion-drafts.md`](discussion-drafts.md) holds the proposed referrals. Posting and receipt are outstanding, so there is no invented “handed over at” timestamp or investigator name.
+
+## Findings — MITRE §5.5 metadata
+
+“Filed” below means entered into **this repository's draft PIR**, not the plant corrective-action system or Canvas. Each needs a named independent owner and actual filing/acceptance reference.
+
+| ID / title | Finding or gap | Desired resolution / success criteria | Date filed, by whom | Status | Linked incidents |
+|---|---|---|---|---|---|
+| W7-PIR-01 — Prior PSI tenure intersects delayed access claims | Nov 14/17 access/camera/badge claims overlap my recorded PSI tenure; source, actual passage, authorization and detection unavailable from this seat | Current PSI owner/security obtains independent door/badge/camera/physical evidence and contemporaneous credential/approval logs; independent reviewer records conclusion and clock basis | Nov 30 2026 MST, Santiago Vargas| **Open; independent investigator not accepted** | W7 175243/244/245/253; W5 PSI retained-credential allegations and midterm cached-token scenario show related identity/visibility gaps, **not proven same actor/cause** |
+| W7-PIR-02 — Historical RMS/SFPCM partner paths require lifecycle reconciliation | W4 tested read-only gateway is documented, but it is not complete revocation/host isolation proof; W7 RMS evidence is after my tenure | Current RMS owner verifies historic changes, credential/session expiry and any relevance to W7; instructor handles privileged records; no self-investigation | Nov 30 2026 MST, Santiago Vargas, draft | **Open/referral pending** | W4 reciprocal tests; W5 116180 record-integrity claim and W7 175256/263 are related monitoring-integrity threads; causal continuity not established |
+| W7-PIR-03 — Proposed monitoring was not operating assurance | PSI M8 and independent collection/paging were proposals; SFPCM collector delayed evidence for days; no current-owner paging/ack proof | Lead/engineering deploy and validate independent feed health, local-command comparison and acknowledgment under approved change; test drop/backlog and turnover cases | Nov 30 2026 MST, Santiago Vargas, draft | **Open; offline SFPCM detector built, no deployment** | W7 175279; W5 500-row/visibility limitations; midterm monitoring and revocation gaps repeated as themes, not verified same failure |
+| W7-PIR-04 — Early evidence target missed and referrals not accepted | My first preserved W7 snapshot is Nov 30 MST; 24 h collection target not met; no W7 confirmation/post receipt supplied | Preserve available records now; request outgoing-owner archives/instructor export; record irrecoverable gaps and actual acknowledgments, without backdating | Nov 30 2026 MST, Santiago Vargas, draft | **Open; available snapshot preserved** | W7; W5 PSI historical rollover problem is a similar retention failure |
+| W7-PIR-05 — EDGC historical assurance remains bounded | Prior EDGC normal-looking simulated operation and handover changes did not establish physical diesel function; W7 DCS names an EDG coil only | Current EDGC/DCS owners identify actual interface and independently assess any incident relevance; retain my W5 test/change history as witness evidence | Nov 30 2026 MST, Santiago Vargas, draft | **Open/context referral; no W7 EDGC fault established** | W5 116181 masking; midterm standby-power consequence questions; W7 175267 is not itself proof of recurrence |
+
+## What worked, what failed, and corrective priority
+
+The detailed received handoff, source baseline, local journal and explicit event/receipt distinction made falsifiable analysis possible. What failed as demonstrated readiness was the timely evidence path: multi-day buffering, no proven current-owner alarm/acknowledgment, and late personal collection. Inherited authority inferences and missing interface confirmations slowed safe action planning. Priority is independently checked feed health plus a staffed escalation/turnover acceptance test, not automatic controller restart. Independent review must address my own gaps as well as the inherited ones.
 
 ## What I would tell an inspector
 
-<!-- Cause, contributor, coincidence, or not established. State which, and what evidence
-would change your answer. -->
+“I have records of authorized historical tests, reported recovery steps and unresolved assurance gaps. I disclosed the PSI tenure overlap and former RMS/EDGC work. The W7 claims reached the collector November 25; I cannot claim I saw them at their embedded November dates. My preserved snapshot was late. On my current SFPCM system, the delayed pump-stop and temperatures have no exact local counterpart, and 60.7 °C is incompatible with the preserved model; that does not establish historic loaded code, physical conditions or innocence. I have not identified an actor or established that my earlier work caused these events. The referrals are not accepted yet, and my proposed controls are not deployed. I will give the current owners and independent reviewer the records and answer their questions, not investigate my own tenure.”
+
+**Classification:** relationship to my actions is **not established**; shared identity, incomplete monitoring, lifecycle uncertainty and late preservation are disclosed potential contributors. Independent authenticated records, engineering measurements, historical build/approval evidence and reviewer findings could change that assessment. A chronological overlap alone neither convicts nor clears an owner.

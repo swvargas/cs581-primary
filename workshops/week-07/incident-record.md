@@ -1,59 +1,136 @@
-# Incident Record
+# W7 Incident Record — SFPCM
 
-<!--
-Phase 2. Your record of the incident as owner of your NEW system. Write it for two readers:
-the person in the chair tonight, and the inspector who reads it in six months.
-Book: Strategy 5, especially 5.4.1, Table 8, 5.4.3 and 5.8.
--->
+Santiago Vargas | Incident lead: Tiffany Fuhrmann (DCS) | Assessed November 30, 2026 MST / December 1 UTC
 
-## System, owner, incident lead
+**Status: open; evidence-consistency incident, not established physical overheating or attributed compromise.** SFPCM is Spent Fuel Pool Cooling & Monitoring, account `sfpcm@plant.sanctumsec.com`, Purdue L1. I inherited it from Tamas Gyalay at the W7 rotation. The scenario establishes ownership beginning Wednesday morning November 25; no exact transfer instant is supplied. The received handoff describes a November 24 rotation; neither date should be silently substituted for an access/acceptance record.
+
+The delayed SIEM slice reports a pump-stop command and a 31.8 → 60.7 °C rise in two minutes. None of those three records has an exact counterpart in the preserved local journal. The installed thermal model cannot generate 60.7 °C from its normal initial state. These are reasons to escalate, preserve and independently measure—not proof of who acted, actual pump stoppage, or actual pool overheating. No containment change, restart, credential rotation, Canvas post or regulator notification was performed in this session.
+
+## Sources and custody
+
+All evidence below is under [`evidence/20261201T0426Z/`](evidence/20261201T0426Z/); its directory name is a collection label, not a precise timestamp. [`manifest.json`](evidence/20261201T0426Z/manifest.json) supplies actual acquisition start/end times, commands/URLs, lengths and SHA-256 hashes. References: **S** = `siem-sfpcm-high.json`; **J** = `journal.jsonl.gz`; **C** = `controller-source.py.txt`; **H** = `hmi-source.py.txt`; **R** = `runbook.txt`; **D/P/M** = DCS-high/PSI-critical/RMS-high snapshots. The handoff and scenario are supplied course documents and were not edited. Public-source retrieval and limitations are in [`sources.md`](sources.md).
 
 ## Timeline
 
-<!-- Three separate columns of time. Do not merge them. -->
+Discovery of the plant discrepancy is **Wednesday morning November 25**, per the scenario. `16:56:06Z` below is the collector/DCS record's claimed discovery marker, **not a verified exact human recognition time**. My retrospective acquisition began December 1 `04:25:44Z` (November 30 `21:25:44 MST`); do not move plant discovery or legal clocks to that collection time.
 
-| Event time (UTC) | Receipt time (UTC) | Discovery time (UTC) | What | Source | Confidence & Provenance |
-|---|---|---|---|---|---|
+| Event time (UTC, claimed unless stated) | SIEM receipt time (UTC) | Discovery time | What / source / confidence |
+|---|---|---|---|
+| Nov 17 03:08:41 | Nov 17 03:08:41.522677 (160962), .522738 (160961) | Previous owner recorded in handoff; rechecked Nov 30 MST | Pump 1 on and makeup open; S plus matching J entries at 03:08:41.512823/.513699 and R change log. Documented command, not independently measured equipment operation. |
+| Nov 17 03:09:08 / 03:11:22 | Not captured in high-only slice (clear events are info) | Handoff; rechecked Nov 30 MST | J records temperature and level alarm clears following the commands. Do not invent SIEM receipt from journal time. |
+| Nov 17 06:04:31 | Nov 25 16:56:07.141836 | Nov 25 morning scenario; personal review Nov 30 MST | PSI 175253: pool-area door release on badge mismatch. P assertion only; physical entry, badge identity and authorization unproved. Prior-ownership disclosure required. |
+| Nov 17 06:19:02 | Nov 25 16:56:07.194565 | Nov 25 morning scenario; personal review Nov 30 MST | SFPCM 175254: accepted pump-1 command 0. No matching J event; no authenticated writer. Receipt lag 8 d 10 h 37 m 5.194565 s. |
+| Nov 17 11:20:00 / 11:20:02 | Nov 25 16:56:07.300030 / .353700 | Nov 25 morning scenario; personal review Nov 30 MST | RMS 175256 claims corridor channel 0.00 mSv/h for 40 min; DCS 175257 reports `rms_area_rad_x100=3`. Not SFPCM temperature. Refer to current RMS and DCS owners; shared quantity, sampling/scaling and timing need reconciliation. |
+| Nov 19 22:40:09 | Nov 25 16:56:07.673124 | Nov 25 morning scenario; personal review Nov 30 MST | RMS 175263: monitored evidence path read outside normal pattern. M does not name a reader or prove exfiltration. |
+| Nov 21 02:14:00 | Nov 25 16:56:08.158514 | Nov 25 morning scenario; personal review Nov 30 MST | SFPCM 175272: 31.8 °C; unusually labeled high `process.alarm` despite normal temperature. No exact J counterpart. |
+| Nov 21 02:16:00 | Nov 25 16:56:08.213524 | Nov 25 morning scenario; personal review Nov 30 MST | SFPCM 175273: 60.7 °C, above threshold. No exact J counterpart. Receipt lag 4 d 14 h 40 m 8.213524 s. |
+| Nov 25 16:56:06 | Nov 25 16:56:08.534456 | Nov 25 morning; exact recognition unknown | SFPCM 175279 `log.gap`, collector batch-release marker. DCS 175274 flags inconsistent hot-leg/power readings. Course scenario corroborates buffering, not event authenticity. |
+| Dec 1 04:25:44–04:25:59 (actual acquisition) | Not a new incident receipt | Same session | Public snapshots, account-local source/journal/state collected. Host UTC/NTP status preserved, not historical clock attestation. |
+| Dec 1 04:29:08.384859 (actual acquisition) | Not applicable | Same session | One own-controller FC3/FC1 pair: raw [306,12524,1661,1753,0,281]; commands [true,false,true]. Current 30.6 °C, 12.524 m, 1661 L/min; does not reconstruct November 17/21. |
+
+S also contains old W3/W4 alarms and W5 scenario row **116177** (`pool_level_cm=612`), received October 14. Do not count all returned highs as W7 events. R explicitly identifies 116177 as instructor scenario material without a local counterpart; it does not establish a present redundant level sensor.
 
 ## Triage and analysis
 
-<!-- What happened on your system. What you can show. What you cannot see from where you sit,
-and who can. -->
+**Shown:** the four W7 SFPCM rows exist in the SIEM now; three substantive rows were received days after their claimed times. J contains just two JSON `protocol.write` events, both November 17 at 03:08:41 setting pump 1/makeup to 1. It records subsequent alarm clears and no later matching pump stop, 31.8 reading or 60.7 alarm through collection. The preserved journal includes 7 service-state and 8 process-alarm JSON events across its available history, not an assumed complete audit. Services remain active; controller start is October 14 `01:05:12Z`, HMI November 17 `03:08:23Z`, `NRestarts=0` as reported. Current source hash `59568abd60c543abe939037a59c20a8281e1f95445eabc0db64fdf469c390da3` matches the handoff baseline. Threshold is 45 °C, revision 2, no current parameter error.
+
+**Interpretation:** collector buffering is stipulated. Local/remote disagreement also needs investigation: event injection or replay, altered reporting/loaded code, source-log deletion, historic code changes, clock or schema errors are alternatives. `flags=null` in the raw response does not negate the board's documented skew behavior; lag is computed from retained `ts` and `received`. The routine write logger prints JSON before export, so a genuine same-build write would normally leave local evidence. But absence from an account-local journal cannot establish that no command happened; both sources could be altered and the loaded process is not attested by a file hash. The event at normal 31.8 °C also does not fit this build's transition-only high-temperature alarm emission.
+
+**Not shown:** a named actor, an unauthorized human, the path from PSI door release to SFPCM command, a physical door opening, actual pool heat load/volume, actual pump performance, or an independent temperature. The 14 min 31 s between the two November 17 claims is chronology, not a causal chain. DCS's reactor hot-leg/power issue concerns another process; reactor heat-balance assumptions do not substitute for spent-fuel-pool measurements. W2 TEMP.Veles is the detection threat model, not incident attribution.
 
 ## Physics check
 
-<!-- Find any reading the plant could not have produced. Show why from first principles
-(energy balance, flow, rate of change) and, where one exists, from a neighboring system's
-reading of the same quantity. Name the neighbor and the reading. If the records establish
-only a disagreement, explain what each source supports and identify the independent
-measurement that would resolve it. -->
+### Energy conservation: what the asserted temperature step would require
+
+For a well-mixed liquid pool of volume V m³, approximately constant mass and no significant phase change,
+
+`rho V cp dT/dt = Q_decay + Q_other - Q_cooling + m_dot_makeup cp (T_makeup - T)`.
+
+Using water `rho ≈ 1000 kg/m³`, `cp ≈ 4180 J/(kg K)`, and the claimed rise:
+
+`dT/dt = (60.7 - 31.8)/120 = 0.240833 K/s`
+
+`Q_net / V = 1,006,683 W/m³ ≈ 1.007 MW/m³`.
+
+For illustration only, a 1000 m³ pool would need about **1.007 GW net** for those two minutes. Pump loss removes a heat-removal term; it does not create energy. **Neither V nor decay heat, cooling duty, makeup flow/temperature, mixing, or independent temperature history is provided**, so the energy calculation alone does not prove impossibility in an unspecified real plant. A local sensor transient could also differ from a bulk-pool change. It sets the engineering measurements needed instead of inventing a plant-specific heat limit.
+
+### First-principles bound for the actual simulator
+
+C lines 146–176 implement `T_next = 0.975 T + 0.025 T_target + noise`, with `T_target ≤ 50.6 °C` and `noise ≤ 0.04 °C/tick`. Thus:
+
+`T_next ≤ 0.975 T + 1.305`; fixed upper bound `1.305/0.025 = 52.2 °C`.
+
+Starting at 32 °C, induction keeps the internal temperature at or below 52.2 °C, for any allowed pump commands. Register mixing adds at most 1 °C; even its corresponding bound is **53.2 °C**, not 60.7. The event writer uses **internal °C rounded to one decimal**, despite naming the point `pool_temp_c_x10`; alarm-event values must NOT be divided by ten. Wire FC3 values, in contrast, must be divided by ten. A mistaken division would turn this into a false 3.18 → 6.07 °C analysis.
+
+At the nominal fastest 2-second tick, 60 updates from 31.8 give `T_60 ≤ 52.2 + (31.8-52.2)×0.975^60 = 47.734 °C`. Synchronous reporting can slow, not accelerate, that loop. Even without using the timing, 60.7 violates the invariant. **Conclusion:** 175273 is incompatible with the preserved build under its stated initial state—not proof that a real pool reached an impossible temperature, nor proof that this build was executing unchanged on November 21.
+
+### Neighbor corroboration and independent measurement
+
+The received handoff reports that the DCS currently only connects/closes to SFPCM every ~2 s; its historical SFPCM-to-DCS poller is disabled. The preserved DCS-high slice has **no pool-temperature reading** and is capped at 500 rows. No independent neighboring reading of this same quantity has been obtained. Ask Tiffany to confirm actual DCS mappings and retain any November 21 temperature history. Even another Modbus reader of SFPCM would share the same source, not provide independent physical truth.
+
+Resolution requires a separately trusted, calibrated pool thermocouple/RTD and time history, preferably multiple depths to distinguish mixing; independent flow and pump electrical/mechanical indications; pool volume and engineering decay-heat/cooling-duty estimates. In the fictional lab, request the instructor's independent scenario reference rather than invent an installed sensor. Until then, the records establish model/record inconsistency and source disagreement only.
 
 ## Interface sheet
 
-<!-- Every link into and out of your system. Confirm each row with the neighboring owner and
-say who confirmed it. -->
+Directions are relative to SFPCM. Classification follows the course's safety-critical CDA description, **not a verified licensed safety classification**. Confirmation is an open task; an outgoing handoff is not a W7 neighboring owner's acceptance.
 
-| Link | Source | Units and scaling | Update rate | Direction | On stale or lost input | Safety-related? | Confirmed with |
-|---|---|---|---|---|---|---|---|
+| Link / source | Units and scaling | Update rate | Direction | Stale/lost behavior | Safety-related? | Confirmed with |
+|---|---|---|---|---|---|---|
+| HMI 5020 → controller 5021, device 1, FC3 offsets 0–5 | temp/return raw÷10 °C; level mm (÷1000 m); flow L/min; two speeds rpm | Loop ~2 s plus blocking; page ~5 s; six registers/request | In requests; out telemetry | HMI shows unavailable on failed read; no freshness timestamp in returned registers; control loop continues | Monitoring supports safety-critical function; HMI formal classification unknown | C/H and R verified; HMI custodian is self, proxy behavior needs instructor confirmation |
+| Authorized local Modbus client → coils 0–2 (FC5/15; FC1 readback) | Boolean pump1/pump2/makeup, 1=run/open; no engineering scaling | On demand; applied on next loop | In command; out response/readback | Last coil retained on client disconnect; **all false after controller restart**; no watchdog or automatic alarm actuation | Direct safety-critical cooling/makeup commands in course model | C/R; no peer write authorization confirmed |
+| DCS account → 5021 TCP check | No process payload/scaling established | ~2 s per handoff | In connect/close | Does not drive process; DCS stale policy unknown | Check itself not credited safety control | **Pending Tiffany Fuhrmann**; outgoing owner's observation only |
+| Public status probe → HMI/5021 | HMI auth attempt; FC3 same six units above | On board opening, per handoff's instructor correction; not fixed polling | In probes; out data/auth failure | Board failure cannot stop pumps; probe stale display policy unknown | Observability, not independent safety actuation | **Pending instructor/probe custodian** |
+| Public operator browser → proxy → HMI | Raw six points and Basic auth; no HMI command buttons | Page reload 5 s while viewed | In HTTPS; out HTML | Failed controller read shows unavailable; proxy maps clients to 127.0.0.1, losing identity | Safety-supporting display, classification unverified | H source; **proxy confirmation pending instructor** |
+| Controller/HMI → OT-SIEM `/api/v1/events` | JSON; `ts` ISO UTC, SIEM `received` epoch seconds; alarm temp °C (not ×10), level mm; write boolean/integer | Alarm transitions; writes immediate; read sample ≤1/900 s; auth per request | Out events, in HTTP receipt only | Controller emit timeout 3 s; errors logged; no durable controller retry; HMI queue 256, drops if full; **collector can hold accepted events** | Security monitoring of safety-critical CDA, not a trip path | C/H; **collector contract pending instructor/SIEM owner** |
+| Parameter file → controller | °C threshold; integer revision; nominal 45 °C | Read each loop | Internal in | Invalid/missing file retains last valid threshold; error event; no plant trip | Safety-critical alarm config, not automatic pump control | C and state/R; local custodian self |
+| RMS → historical gateway 5022 → parameter file | HTTP GET/POST, °C/revision; partner_read GET only; maintenance POST 44/45 | On demand; gateway **inactive**, tokens expired | Historical in/out | No live connection; threshold persists; do not restart or reissue tokens | Config supports alarm; historical interface not current credited protection | R documents W4 tests; **current RMS owner confirmation pending** |
+| SFPCM client → historical RMS TLS gateway 5062 | RMS point scaling belongs to RMS map, not established by this record | Historical W4 on demand, not confirmed current | Historical out/in | No ongoing poll/control dependence established; do not bypass gateway | RMS classification and usage need current owner | R/W4 record; **pending current RMS owner** |
+| SFPCM → historical DCS 5051 poll | DCS units/mapping not relied on here | W3 ~60 s; **disabled in W4** | Historical out/in | Disabled; model does not consume DCS values | Not current safety input | C confirms no polling; **pending Tiffany** |
+
+No PSI network link to SFPCM has been established. Pool-area access is a **physical dependency**, not proof of an implemented Modbus connection. Unknown callers can reach loopback 5021 on the shared host; enumerate/contain through the instructor, not broad packet capture or neighboring-account access.
 
 ## Containment decision
 
-<!-- Modeled on the book's Table 8, with two columns added for the plant. Retrieve the
-Technical Specification text live and cite it. Then state what you would do, what you would
-not do, and why. -->
+MITRE Table 8 (p. 141) warns that account changes, killing processes and rebuilding can impair legitimate services and destroy evidence. **Decision now:** preserve, escalate, verify independent cooling/level, and ask for a narrowly targeted block if the offending source can be identified. Do not reset the controller or blanket-isolate telemetry to make the dashboard green. No change has been executed. Instructor approval in W7 Incident is required; operations/security must agree to plant effects. The handoff's inferred permission for coil writes/threshold changes is not accepted written authority.
 
-| Response action | Effect on the adversary | Effect on the plant | Technical Specification condition entered (LCO, required action, completion time) |
+**Live TS reference:** NUREG-1431 vol. 1 rev. 5.0, **3.7.15-1**, retrieved November 30 MST / December 1 UTC. LCO 3.7.15: ≥23 ft water **above the top of irradiated fuel assemblies**; applicable **during movement of irradiated fuel in the pool**. Condition A (level not within limit): A.1 **suspend that movement immediately**; note says LCO 3.0.3 is not applicable. This is an STS example, not this fictional plant's adopted license. SFPCM measures floor-referenced depth, not fuel-top coverage. `23 ft = 7.0104 m`; coverage requires `h_pool - h_fuel_top`, and fuel-top datum is missing. Reactor-at-power alone does not establish applicability or a reactor shutdown requirement. There is no pool-cooling LCO/completion time in this cited section; do not manufacture one.
+
+| Response action | Effect on adversary | Effect on plant | TS condition entered / required action / completion time |
 |---|---|---|---|
+| Preserve current operation, page lead/operations, independently verify level/temp/flow; **do now as proposal/coordination** | Retains visibility; does not evict attacker | Avoids resetting commands; independent assurance still needed | No demonstrated LCO entry from reading/preservation. If covered fuel movement and verified coverage <23 ft: 3.7.15 A / A.1 suspend movement / **immediately**. |
+| Instructor/root blocks identified unapproved writer to 5021, retaining HMI/required reads; **request after source identification and validation** | Removes one command path, not existing host persistence | Preserves pump/makeup state if no restart; could inadvertently cut required reads | No inherent 3.7.15 entry if coverage maintained. If action produces below-limit coverage during applicability: A/A.1/**immediately**. No assigned generic 72 h cooling allowance. |
+| Rotate shared HMI credential with approval and HMI-only restart; **defer until preserved and coordinated** | Removes one known shared credential; does not secure raw Modbus | Brief display loss; controller unaffected if correct unit | No specified HMI-outage LCO in 3.7.15. If ability to verify level is lost during fuel movement, operations should suspend movement pending verification; that precaution is **not a quoted TS completion time**. |
+| Restore pump command if independent evidence establishes unauthorized stoppage; **only approved operator action, not automatic response to SIEM row** | Counters command effect but not entry path | Cooling restored if equipment actually responds; must verify makeup/flow | Pump state alone does not establish Condition A. If coverage below limit during movement: A/A.1/**immediately**; other site-specific cooling requirements must be obtained. |
+| Stop/restart/reimage controller or blanket-block all SFPCM links; **would not do on current evidence** | May interrupt attacker temporarily; destroys volatile state/evidence, may leave persistence | Restart resets both pumps off and makeup shut; removes monitoring and can worsen cooling/level | Potential future 3.7.15 A if coverage falls below limit during movement; A.1 suspend movement/**immediately**. No justified reactor-mode deadline from this pool TS; require actual site specs/engineering first. |
+| Suspend irradiated fuel movement if required coverage cannot be assured; **operations decision, no invented movement currently underway** | Limits consequences, not attacker access | Stops handling; preserves cooling and makeup | Verified below-limit level during movement: exact 3.7.15 A/A.1/**immediately**. Unknown level alone is not asserted as the literal condition text. |
 
-## Evidence preserved
+Recovery acceptance: independently verified physical state; identified and denied unauthorized route; evidence of trusted loaded build and approved configuration; commands maintained across any authorized recovery; collector/current-source receipt and local matching validated; operations and incident lead accept remaining risks. A normal current read is not eradication.
 
-<!-- What, where, how, and what a later action would have destroyed. -->
+## Evidence preserved, and how
+
+- Raw filtered GET responses retained unchanged: 26 SFPCM-high, 500 DCS-high (cap reached), 5 RMS-high and 25 PSI-critical rows. These are bounded public evidence slices, not access to neighboring host accounts. Counts outside the filtered `events` array are not a completeness guarantee.
+- Full available account-local unit journal exported as JSON, then losslessly gzip-compressed locally; manifest retains original and archive hashes. It preserves journal timestamps separately from embedded event `ts`; neither is SIEM receipt.
+- Exact runbook/source snapshots, service state, NTP status and one bounded read-only FC3/FC1 diagnostic. The live diagnostic and public status board can generate normal read/auth-probe events; no command write occurred. No remote evidence directory or file was created/edited. SSH itself may leave access records.
+- Five offline tests passed; result/test outputs retained. Historical 116177 remains a mismatch alert needing context; authorized 160961/160962 writes trigger review, not an unauthorized-actor verdict.
+- Private keys, tokens, `hmi.env`, `credentials.json` and assignment secrets were excluded. Do not append them to future evidence. Hashes detect later changes to our copy, not establish historical authenticity or an immutable chain of custody. Repository is the working evidence copy; independent archival custodian/offline copy still needed.
+- **Missed collection target:** this session's first preserved snapshot is November 30 MST, not within 24 h of the November 25 announcement. No earlier personal snapshot or exact announcement time is supplied. Request the former owner's archive and instructor's collector export; do not backdate our snapshot or call the target met.
+- A controller restart would discard command/model state; rewrites replace threshold evidence; journal cleaning loses provenance; collector changes could affect delayed-event reconstruction. All require preservation/approval before action.
 
 ## Notification analysis
 
-<!-- 10 CFR 50.72, 73.77, 73.1200, retrieved live with the date. For each: is it triggered,
-when did the clock start, and on whose evidence. -->
+Live eCFR text retrieved with the web tool November 30 MST / December 1 UTC, displaying Title 10 current through **November 27, 2026**. Separate scripted HTML requests returned access notices and are **not** the regulation; see sources. Assume an operating US reactor licensee covered by Part 50/73; actual licensing/safety functions require licensee confirmation. This is a simulated assessment, not a regulatory filing. Do not delay an otherwise required notification for attribution or perfect evidence.
 
-## Open requests to other owners
+| Rule and trigger | Application to evidence / decision | Clock and whose evidence |
+|---|---|---|
+| **50.72(a)(3)** emergency declaration; **(b)(1)** authorized TS deviation; **(b)(2)(i)/(iv)** TS-required shutdown/critical RPS actuation | Scenario: at power, nothing tripped. No emergency declaration, authorized deviation or required shutdown established; no automatic trigger merely from a cyber row | Emergency: immediately after state/local notice, ≤1 h after declaration; deviation ≤1 h occurrence; listed (b)(2) ≤4 h occurrence. Operations declaration/action log needed; no actual start proven. |
+| **50.72(b)(3)(ii), (v)–(vi), (xiii)** serious degradation/unanalyzed condition, prevented safety function, major emergency-assessment loss | Potential pool-monitoring/cooling issue needs immediate engineering review. No demonstrated whole-function loss, redundancy assessment, seriously degraded barrier or major EP loss. An individual pump bit is not enough, and SFPCM's class label does not alone settle applicability | (b)(3) says ≤8 h occurrence; (v) specifically evaluates condition **at discovery**. Reconstruct qualifying occurrence/discovery with operations, do not substitute old embedded time or our acquisition. If a qualifying condition was discovered at marker D=Nov 25 16:56:06Z, illustrative due D+8 h=Nov 26 00:56:06Z; actual trigger/time unconfirmed. |
+| **73.77(a)(1)** cyberattack adversely impacted covered safety/important-to-safety, security, EP or consequential support functions | Escalate as possible covered monitoring integrity impact; if licensee concludes these records establish attack-impaired credited monitoring or actual cooling impairment, **one-hour branch applies even without trip**. Current record alone cannot distinguish injected reporting from actual plant impairment | ≤1 h **discovery** of qualifying attack/impact; scenario November 25 morning, exact recognition unknown. If D marker adopted on lead evidence, illustrative deadline Nov 25 17:56:06Z. Do not start November 17 solely from claimed pump event or restart at November 30 review. |
+| **73.77(a)(2)(i)** cyberattack could have caused adverse covered impact; **(a)(2)(ii)** suspected/actual attack initiated by personnel with physical/electronic access | At least urgent potential-impact assessment warranted for the safety-critical command/reporting path; recommend covered potential-impact notification on the exercise interpretation that these anomalies indicate attack. Physical/electronic-access branch remains conditional: PSI mismatch is not a named insider or proof of entry. Do not wait for actor attribution if (i) is established | ≤4 h discovery; D+4 h=Nov 25 20:56:06Z illustrative. Incident lead/security must document when suspicion and functional nexus were recognized and which evidence supported it. More serious one-hour finding overrides this alternative. |
+| **73.77(a)(3), (b), (d)** reconnaissance information; corrective action; written follow-up | No need to downgrade command/integrity evidence to reconnaissance. Collector failure and unconfirmed-interface gaps warrant corrective-action records whether or not attack threshold met | (a)(3): ≤8 h receipt/collection of qualifying intelligence/preplanning information, not old event time. (b): record vulnerabilities/deficiencies and notifications in corrective-action program within 24 h discovery. For (a)(1)/(a)(2)(i)/(ii), follow-up within 60 days telephone notice; actual telephone time not supplied. |
+| **73.1200(a), (c), (e), (g)** physical-security events | SFPCM slice proves no hostile contingency response, sabotage damage or actual entry. PSI 175243/175244/175253 raise separate unauthorized access/tampering questions: door release/camera indication are not independent physical confirmation. Request security lead evaluation of (e)(1)(i)/(ii), (vi)/(vii), and (g)(1)(ii); no reactor interruption established | (a): ≤15 min initiating hostile-action security response or specified imminent-threat notice; (c): ≤1 h discovery significant events including tampering interrupting normal reactor operation; (e): ≤4 h discovery qualifying access/attempt/protective-strategy impairment; (g): ≤8 h discovery qualifying failure/tampering without reactor interruption. At illustrative D, respective discovery deadlines 17:56:06, 20:56:06, Nov 26 00:56:06; 15-min trigger has its **own** time, not automatically D. PSI/current security owner supplies physical and protective-strategy facts. |
 
-<!-- What you asked, of whom, when, and what came back. -->
+For all three, a previous notification/acknowledgment is **unknown**, not “none made.” Ask lead for recognition logs and NRC receipts now. If a clock was missed, disclose the original basis and supplement; do not reset it. 73.77(c)(7) allows avoiding duplicate 50.72/50.73 reports while identifying criteria; 73.1200(s) permits one communication identifying each applicable rule. Meet the earliest applicable deadline. ENS/fallback under 50.72 and 73.77; 73.1200(o) uses telephonic notification to NRC Headquarters Operations Center. 73.71 was removed; it is not our reporting authority.
+
+## Open coordination requests
+
+**Prepared, not sent or confirmed:** [`discussion-drafts.md`](discussion-drafts.md) contains the SFPCM finding, shared-log entry, interface questions, approval request and prior-tenure referrals. Required recipients: Tiffany (lead/DCS), instructor/SIEM and host authority, current PSI/RMS/EDGC owners (names need rotation announcement), and operations/security roles (assignees unconfirmed). Update this record with actual posting times, links, acknowledgments and returned evidence. A draft is not neighboring-owner confirmation or an accepted investigation assignment.
