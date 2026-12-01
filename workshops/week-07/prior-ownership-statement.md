@@ -27,8 +27,6 @@ These are document-supported statements, not a comprehensive recollection of eve
 
 **No independent investigator has accepted this thread yet.** Ask Tiffany/instructor to assign the current PSI/RMS/EDGC owners or a disinterested third owner, recording names, acceptance time and scope. Provide the preserved public slices, source references above, prior handoff, hashes, relevant W4/W5 evidence references and this disclosure. Do not transmit secret credentials in the discussion. I remain available as SFPCM evidence custodian and factual witness; I will not log back into former accounts or decide whether my earlier changes caused W7 events.
 
-[`discussion-drafts.md`](discussion-drafts.md) holds the proposed referrals. Posting and receipt are outstanding, so there is no invented “handed over at” timestamp or investigator name.
-
 ## Findings — MITRE §5.5 metadata
 
 “Filed” below means entered into **this repository's draft PIR**, not the plant corrective-action system or Canvas. Each needs a named independent owner and actual filing/acceptance reference.

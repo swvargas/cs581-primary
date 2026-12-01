@@ -12,7 +12,7 @@ All evidence below is under [`evidence/20261201T0426Z/`](evidence/20261201T0426Z
 
 ## Timeline
 
-Discovery of the plant discrepancy is **Wednesday morning November 25**, per the scenario. `16:56:06Z` below is the collector/DCS record's claimed discovery marker, **not a verified exact human recognition time**. My retrospective acquisition began December 1 `04:25:44Z` (November 30 `21:25:44 MST`); do not move plant discovery or legal clocks to that collection time.
+Discovery of the plant discrepancy is **Wednesday morning November 25**, per the scenario. `16:56:06Z` below is the collector/DCS record's claimed discovery marker, **not a verified exact human recognition time**. My retrospective acquisition began November 30 `21:25:44 MST` do not move plant discovery or legal clocks to that collection time.
 
 | Event time (UTC, claimed unless stated) | SIEM receipt time (UTC) | Discovery time | What / source / confidence |
 |---|---|---|---|
@@ -131,6 +131,3 @@ Live eCFR text retrieved with the web tool November 30 MST / December 1 UTC, dis
 
 For all three, a previous notification/acknowledgment is **unknown**, not “none made.” Ask lead for recognition logs and NRC receipts now. If a clock was missed, disclose the original basis and supplement; do not reset it. 73.77(c)(7) allows avoiding duplicate 50.72/50.73 reports while identifying criteria; 73.1200(s) permits one communication identifying each applicable rule. Meet the earliest applicable deadline. ENS/fallback under 50.72 and 73.77; 73.1200(o) uses telephonic notification to NRC Headquarters Operations Center. 73.71 was removed; it is not our reporting authority.
 
-## Open coordination requests
-
-**Prepared, not sent or confirmed:** [`discussion-drafts.md`](discussion-drafts.md) contains the SFPCM finding, shared-log entry, interface questions, approval request and prior-tenure referrals. Required recipients: Tiffany (lead/DCS), instructor/SIEM and host authority, current PSI/RMS/EDGC owners (names need rotation announcement), and operations/security roles (assignees unconfirmed). Update this record with actual posting times, links, acknowledgments and returned evidence. A draft is not neighboring-owner confirmation or an accepted investigation assignment.
